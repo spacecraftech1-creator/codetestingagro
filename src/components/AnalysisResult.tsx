@@ -1,8 +1,13 @@
-import React from 'react';
+import { motion } from 'framer-motion';
 
 const AnalysisResult = () => {
   return (
-    <div className="glass-panel rounded-3xl p-6 flex-1 border-2 border-lime-green shadow-lg flex flex-col relative overflow-hidden">
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: 0.2 }}
+      className="glass-panel rounded-3xl p-6 flex-1 border-2 border-lime-green shadow-lg flex flex-col relative overflow-hidden"
+    >
       <div className="absolute top-0 right-0 bg-lime-green text-deep-olive text-xs font-bold px-4 py-1 rounded-bl-xl">
         Analysis Complete
       </div>
@@ -32,11 +37,15 @@ const AnalysisResult = () => {
           Visual markers indicate advanced stage infection manifesting as dark, water-soaked lesions on leaf tips. The white fungal growth on the underside confirms active sporulation. Immediate fungicide application is required to prevent yield loss. Recommended intervention involves metalaxyl-based compounds.
         </p>
       </div>
-      <button className="btn-primary w-full py-4 rounded-xl font-bold text-lg flex items-center justify-center gap-2 shadow-md">
+      <motion.button
+        whileHover={{ scale: 1.02 }}
+        whileTap={{ scale: 0.98 }}
+        className="btn-primary w-full py-4 rounded-xl font-bold text-lg flex items-center justify-center gap-2 shadow-md"
+      >
         <span className="material-symbols-outlined">share_location</span>
         Locate Treatment
-      </button>
-    </div>
+      </motion.button>
+    </motion.div>
   );
 };
 

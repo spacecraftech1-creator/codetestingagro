@@ -1,16 +1,47 @@
-# React + Vite
+# AgroCare AI Main Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project is a React implementation of the AgroCare AI Dashboard design reference. It provides a visual interface for agricultural monitoring, featuring real-time telemetry, soil moisture analysis, alerts, and supplier mapping.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+-   **Live Telemetry**: Real-time display of temperature, humidity, and wind conditions.
+-   **Critical Alerts**: Visual notifications for critical conditions like fungal spread risk.
+-   **Soil Moisture Chart**: Interactive chart visualizing soil moisture levels over time.
+-   **Neural Pathology Sensor**: Control interface for initiating sensor scans.
+-   **Analysis Results**: Detailed breakdown of crop health, including disease identification and confidence levels.
+-   **Supplier Map**: Interactive map showing nearby suppliers (using `react-leaflet`).
+-   **Intelligence Feed**: Scrollable feed of agricultural intelligence reports.
+-   **Chat Interface**: Floating AI assistant for quick queries.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+-   **Framework**: React (with Vite)
+-   **Language**: TypeScript
+-   **Styling**: Tailwind CSS (custom configuration for colors and glassmorphism)
+-   **Charts**: Recharts
+-   **Maps**: React Leaflet
+-   **Icons**: Lucide React
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1.  **Install Dependencies**:
+    ```bash
+    npm install
+    ```
+
+2.  **Run Development Server**:
+    ```bash
+    npm run dev
+    ```
+
+3.  **Build for Production**:
+    ```bash
+    npm run build
+    ```
+
+## Project Structure
+
+-   `src/components/`: Reusable UI components (Widgets, Charts, Controls).
+-   `src/App.tsx`: Main dashboard layout.
+-   `src/index.css`: Global styles and Tailwind directives.
+-   `tailwind.config.js`: Custom color palette and theme configuration.

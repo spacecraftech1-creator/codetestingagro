@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans bg-deep-olive text-dark-ink h-screen overflow-hidden;
+    margin: 0;
+  }
+}
+
+@layer components {
+    .glass-panel {
+        background: rgba(247, 247, 242, 0.95);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    }
+
+    .btn-primary {
+        @apply bg-lime-green text-deep-olive border-b-4 border-[#B0BD1A] transition-all duration-100;
+    }
+    .btn-primary:active {
+        @apply border-b-0 translate-y-1;
+    }
+
+    .btn-secondary {
+        @apply bg-cream text-deep-olive border-2 border-deep-olive border-b-4 transition-all duration-100;
+    }
+    .btn-secondary:active {
+        @apply border-b-2 translate-y-0.5;
+    }
+
+    .sensor-glow {
+        box-shadow: 0 0 15px rgba(217, 233, 39, 0.5);
+    }
+
+    .chart-bar {
+        background: linear-gradient(to top, #5A6B2F, #D9E927);
+        opacity: 0.8;
+        border-radius: 2px 2px 0 0;
+    }
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(90, 107, 47, 0.2);
+    border-radius: 20px;
+}

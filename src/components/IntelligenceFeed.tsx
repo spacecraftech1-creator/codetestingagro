@@ -1,6 +1,9 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 
 const IntelligenceFeed = () => {
+  const [filter, setFilter] = useState<'ALL' | 'ACADEMIC' | 'REPORT'>('ALL');
+
   const items = [
     {
       type: "ACADEMIC",
@@ -9,24 +12,41 @@ const IntelligenceFeed = () => {
       desc: "Recent studies from Cornell University suggest rotating phenylamide fungicides reduces resistant strain development by 40%."
     },
     {
-        type: "REPORT",
-        time: "5h ago",
-        title: "Regional Outbreak Vector",
-        desc: "Wind patterns indicate spore drift from the southern valley. Preventive spraying recommended for adjacent plots."
+      type: "REPORT",
+      time: "5h ago",
+      title: "Regional Outbreak Vector",
+      desc: "Wind patterns indicate spore drift from the southern valley. Preventive spraying recommended for adjacent plots."
     },
     {
-        type: "ACADEMIC",
-        time: "1d ago",
-        title: "Optimizing Metalaxyl Application",
-        desc: "Application timing relative to leaf wetness duration significantly impacts efficacy."
+      type: "ACADEMIC",
+      time: "1d ago",
+      title: "Optimizing Metalaxyl Application",
+      desc: "Application timing relative to leaf wetness duration significantly impacts efficacy."
     }
   ];
 
+  const filteredItems = items.filter(item => filter === 'ALL' || item.type === filter);
+
   return (
     <div className="glass-panel rounded-2xl p-5 flex-1 flex flex-col overflow-hidden">
-      <h3 className="text-sm font-semibold text-deep-olive uppercase tracking-wider mb-4 border-b border-gray-300 pb-2">Intelligence Feed</h3>
+      <div className="flex justify-between items-center mb-3 border-b border-gray-300 pb-2">
+        <h3 className="text-sm font-semibold text-deep-olive uppercase tracking-wider">Intelligence Feed</h3>
+        <div className="flex gap-1">
+          {(['ALL', 'ACADEMIC', 'REPORT'] as const).map(tab => (
+            <button
+              key={tab}
+              onClick={() => setFilter(tab)}
+              className={`text-[10px] font-bold px-2 py-0.5 rounded transition-colors ${
+                filter === tab ? 'bg-deep-olive text-lime-green' : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
+              }`}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+      </div>
       <div className="overflow-y-auto pr-1 space-y-3 custom-scrollbar">
-        {items.map((item, index) => (
+        {filteredItems.map((item, index) => (
             <motion.div
                 key={index}
                 initial={{ opacity: 0, x: 20 }}

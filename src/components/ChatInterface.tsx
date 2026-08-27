@@ -13,14 +13,34 @@ const ChatInterface = ({ isOpen, onClose }: ChatInterfaceProps) => {
   ]);
   const [inputValue, setInputValue] = useState("");
 
+  const quickPrompts = [
+    "Fungicide Recommendations",
+    "Preventative Steps",
+    "Supplier Stock"
+  ];
+
+  const sendQuery = (text: string) => {
+    if (!text.trim()) return;
+    setMessages(prev => [...prev, { id: Date.now(), sender: 'user', text }]);
+
+    let botResponse = "Checking nearby suppliers for metalaxyl-based treatments...";
+    if (text.includes("Fungicide")) {
+      botResponse = "Recommended treatments: Metalaxyl, Mancozeb, or Chlorothalonil. Apply during early morning hours.";
+    } else if (text.includes("Preventative")) {
+      botResponse = "Ensure 2-meter row spacing, reduce overhead irrigation, and apply protective copper spray.";
+    } else if (text.includes("Supplier")) {
+      botResponse = "AgroSupply Co. has 15 units of Ridomil Gold in stock, located 4.2 km away.";
+    }
+
+    setTimeout(() => {
+        setMessages(prev => [...prev, { id: Date.now(), sender: 'bot', text: botResponse }]);
+    }, 800);
+  };
+
   const handleSend = () => {
     if (!inputValue.trim()) return;
-    setMessages([...messages, { id: Date.now(), sender: 'user', text: inputValue }]);
+    sendQuery(inputValue);
     setInputValue("");
-    // Mock reply
-    setTimeout(() => {
-        setMessages(prev => [...prev, { id: Date.now(), sender: 'bot', text: "Checking nearby suppliers for metalaxyl-based treatments..." }]);
-    }, 1000);
   };
 
   return (
@@ -55,6 +75,19 @@ const ChatInterface = ({ isOpen, onClose }: ChatInterfaceProps) => {
                     </div>
                 </div>
              ))}
+          </div>
+
+          {/* Quick Prompts */}
+          <div className="px-3 py-2 bg-gray-50 border-t border-gray-100 flex gap-1.5 overflow-x-auto custom-scrollbar">
+            {quickPrompts.map((prompt, idx) => (
+              <button
+                key={idx}
+                onClick={() => sendQuery(prompt)}
+                className="text-[11px] font-medium bg-cream hover:bg-lime-green text-deep-olive border border-deep-olive/30 px-2.5 py-1 rounded-full whitespace-nowrap transition-colors flex-shrink-0"
+              >
+                {prompt}
+              </button>
+            ))}
           </div>
 
           {/* Input */}
